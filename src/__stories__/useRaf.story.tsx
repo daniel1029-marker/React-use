@@ -7,7 +7,7 @@ const Demo = () => {
 
   return (
     <div>
-      Frames: {frames}
+      Elapsed: {frames}
     </div>
   );
 };
