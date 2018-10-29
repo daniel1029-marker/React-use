@@ -1,6 +1,6 @@
 # `useAudio`
 
-Creates `<audio>` element, tracks its state and exposes playback conrols.
+Creates `<audio>` element, tracks its state and exposes playback controls.
 
 
 ## Usage
