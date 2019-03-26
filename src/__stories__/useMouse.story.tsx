@@ -1,22 +1,19 @@
 import * as React from 'react';
 import {storiesOf} from '@storybook/react';
-import {useMouse, useToggle} from '..';
+import {useMouse} from '..';
 import ShowDocs from '../util/ShowDocs';
 
-const Demo = () => {
-  const [whenHovered, toggleWhenHovered] = useToggle(false);
+const Demo: React.FC<any> = () => {
   const ref = React.useRef(null);
-  const state = useMouse(ref, {whenHovered, bound: true})
+  const state = useMouse(ref)
 
   return (
     <>
       <pre>
         {JSON.stringify(state, null, 2)}
       </pre>
-      <label>
-        <input type="checkbox" checked={whenHovered} onChange={() => toggleWhenHovered()} />
-        When hovered
-      </label>
+      <br />
+      <br />
       <div
         ref={ref}
         style={{
@@ -40,6 +37,4 @@ const Demo = () => {
 
 storiesOf('Sensors|useMouse', module)
   .add('Docs', () => <ShowDocs md={require('../../docs/useMouse.md')} />)
-  .add('Demo', () =>
-    <Demo/>
-  )
+  .add('Demo', () => <Demo />)
