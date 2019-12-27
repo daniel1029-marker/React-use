@@ -1,9 +1,10 @@
-import { DependencyList, EffectCallback, useEffect, useRef } from 'react';
+import { DependencyList, EffectCallback } from 'react';
 import isEqual from 'react-fast-compare';
+import useCustomCompareEffect from './useCustomCompareEffect';
 
 const isPrimitive = (val: any) => val !== Object(val);
 
-const useDeepCompareEffect = (effect: EffectCallback, deps: any[]) => {
+const useDeepCompareEffect = (effect: EffectCallback, deps: DependencyList) => {
   if (process.env.NODE_ENV !== 'production') {
     if (!deps || !deps.length) {
       console.warn('`useDeepCompareEffect` should not be used with no dependencies. Use React.useEffect instead.');
@@ -16,13 +17,7 @@ const useDeepCompareEffect = (effect: EffectCallback, deps: any[]) => {
     }
   }
 
-  const ref = useRef<DependencyList | undefined>(undefined);
-
-  if (!isEqual(deps, ref.current)) {
-    ref.current = deps;
-  }
-
-  useEffect(effect, ref.current);
+  useCustomCompareEffect(effect, deps, isEqual);
 };
 
 export default useDeepCompareEffect;
