@@ -42,5 +42,5 @@ const Demo = () => {
 };
 
 storiesOf('Sensors/useScratch', module)
-  // .add('Docs', () => <ShowDocs md={require('../docs/useScroll.md')} />)
+  .add('Docs', () => <ShowDocs md={require('../docs/useScratch.md')} />)
   .add('Demo', () => <Demo />);
